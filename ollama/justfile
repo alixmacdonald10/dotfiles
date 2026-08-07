@@ -1,9 +1,6 @@
 CONTAINER_NAME := "ollama"
-#  CPU/GPU - gemma4:e4b
-# 32 / 68% CPU/GPU - Qwen3.5:9b
-# 21/79% CPU/GPU - Qwen3.5:4b
-MODEL := "gemma4:e4b"
-MODEL_DESC := "gemma4:e4b"
+MODEL := "gemma4:12b"
+MODEL_DESC := "gemma4:12b"
 MODEL_CTX := "42000"
 
 # 100% GPU
