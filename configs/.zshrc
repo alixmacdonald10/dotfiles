@@ -4,8 +4,8 @@ if [[ ! -d ~/.zplug ]]; then
   curl -sL --proto-redir -all,https https://raw.githubusercontent.com/zplug/installer/master/installer.zsh | zsh
 fi
 
-# Load fzf
-[ -f ~/.fzf.zsh ] && source <(fzf --zsh)
+# Set up fzf key bindings and fuzzy completion
+source <(fzf --zsh)
 
 # Load zoxide
 eval "$(zoxide init zsh)"
@@ -27,7 +27,7 @@ export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
 # make cargo binaries executable
 export PATH=~/.cargo/bin:$PATH
 export PATH=~/.local/bin:$PATH
-export EDITOR='helix'
+export EDITOR='nvim'
 # export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
 export BROWSER=brave
 export GCM_CREDENTIAL_STORE=plaintext
