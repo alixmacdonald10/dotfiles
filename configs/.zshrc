@@ -27,6 +27,7 @@ export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
 # make cargo binaries executable
 export PATH=~/.cargo/bin:$PATH
 export PATH=~/.local/bin:$PATH
+export PATH=~/.dotnet/tools:$PATH
 export EDITOR='nvim'
 # export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
 export BROWSER=brave
