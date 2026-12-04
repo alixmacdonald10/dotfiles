@@ -4,6 +4,18 @@ if [[ ! -d ~/.zplug ]]; then
   curl -sL --proto-redir -all,https https://raw.githubusercontent.com/zplug/installer/master/installer.zsh | zsh
 fi
 
+# set home dirs
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_STATE_HOME="$HOME/.local/state"
+export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+
+# make binaries executable
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.dotnet/tools:$PATH"
+export PATH="$HOME/.omlx/bin:$PATH"
+export EDITOR='nvim'
+
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
 
@@ -12,54 +24,26 @@ eval "$(zoxide init zsh)"
 # Load starship
 eval "$(starship init zsh)"
 
-# Load ssh-agent 
+# SSH Agent
 eval "$(ssh-agent -s)"
-# add ssh keys
-ssh-add ~/.ssh/azuredevops_rsa 
-ssh-add ~/.ssh/github_ed25519 
-ssh-add ~/.ssh/id_ed25519_do_amackerel
-ssh-add ~/.ssh/id_ed25519_trigger
 
-# set home dirs
-export XDG_CONFIG_HOME="$HOME/.config"
-export XDG_STATE_HOME="$HOME/.local/state"
-export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
-
-# make cargo binaries executable
-export PATH=~/.cargo/bin:$PATH
-export PATH=~/.local/bin:$PATH
-export PATH=~/.dotnet/tools:$PATH
-export EDITOR='nvim'
-# export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
-export BROWSER=brave
-export GCM_CREDENTIAL_STORE=plaintext
+# Add existing SSH keys
+for key in ~/.ssh/id_*; do
+    [[ -f "$key" && "$key" != *.pub ]] && ssh-add "$key" 2>/dev/null
+done
 
 # Aliases
 alias shouldi='curl https://naas.isalman.dev/no -s | jq .reason'
 alias ls='eza -l'
 alias cat='bat'
 alias cd='z'
-alias flameshot="QT_QPA_PLATFORM=wayland flameshot gui"
-## disable GPU for anki
-alias anki="QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu" anki"
-# alias docker="podman"
 alias nod="nordlayer disconnect"
 alias noc="nordlayer connect V8zIwbpQ8z0l"
-
-
-# Two seperate nvim configs (one for dev and one for writing)
-# Development Neovim (default)
-alias nvim-dev='NVIM_APPNAME=nvim nvim'
 alias nv='nvim'
 alias vi='nvim'
 alias vim='nvim'
 
-# Writing Neovim
-alias nvim-writer='NVIM_APPNAME=nvim-writer nvim'
-alias nvw='NVIM_APPNAME=nvim-writer nvim'
-
 # Zsh options
-export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 HISTSIZE=5000
 HISTFILE="$HOME/.zsh_history"
 SAVEHIST=$HISTSIZE
@@ -97,7 +81,4 @@ fi
 # Zsh completion style
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
-
 . "$HOME/.cargo/env"
-# Added by qerent installer
-export PATH="/home/utsar/go/bin:/home/utsar/qli/bin:$PATH"
