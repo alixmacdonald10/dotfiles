@@ -35,7 +35,6 @@ done
 # Aliases
 alias shouldi='curl https://naas.isalman.dev/no -s | jq .reason'
 alias ls='eza -l'
-alias cat='bat'
 alias cd='z'
 alias nod="nordlayer disconnect"
 alias noc="nordlayer connect V8zIwbpQ8z0l"
